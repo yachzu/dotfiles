@@ -1,0 +1,9 @@
+// Spawn at startup
+spawn-at-startup "sh" "-c" "dms run"
+//spawn-at-startup "waybar"
+//spawn-at-startup "qs" "-c" "noctalia-shell"
+//spawn-at-startup "mako"
+//spawn-at-startup "nm-applet" "--indicator"
+//spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
+//spawn-at-startup "sh" "-c" "swww-daemon; swww img $(find ~/Pictures/Wallpapers -type f | shuf -n 1) --transition-type random --transition-step 90 --transition-fps 120"
+//spawn-at-startup "sh" "-c" "swayidle -w timeout 900 'niri msg action power-off-monitors; if ! pgrep swaylock >/dev/null; then swaylock -f -c 000000 --indicator --clock --text-color fff5d5  --indicator-radius 80 --indicator-thickness 2 --ring-color fff5d5 --key-hl-color 888888 --inside-color 00000000 --separator-color 00000000 --line-color 00000000; fi' resume 'sleep 2; niri msg action power-on-monitors' before-sleep 'niri msg action power-off-monitors; if ! pgrep swaylock >/dev/null; then swaylock -f -c 000000 --indicator --clock --text-color fff5d5 --indicator-radius 80 --indicator-thickness 2 --ring-color fff5d5 --key-hl-color 888888 --inside-color 00000000 --separator-color 00000000 --line-color 00000000; fi' timeout 1200 'systemctl suspend'"

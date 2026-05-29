@@ -1,0 +1,13 @@
+//include "./config/outputs.kdl"      // Output 
+//include "./config/layout.kdl"      // Layout
+include "./config/inputs.kdl"       // Input
+include "./config/binds.kdl"       // Keybindings
+include "./config/startup.kdl"     // Spawn at startup
+include "./config/animations.kdl"  // Animations
+include "./config/windowrules.kdl"  // Window Rules
+include "./config/etc.kdl"         // Etc
+
+// DMS config generated
+include "dms/outputs.kdl"
+include "dms/layout.kdl"
+include "dms/colors.kdl"

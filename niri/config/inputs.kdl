@@ -1,0 +1,24 @@
+// Input devices
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            // options "caps:escape"  // Map Caps Lock to Escape
+        }
+
+        repeat-delay 600
+        repeat-rate 25
+    }
+
+    touchpad {
+        tap
+        dwt  // Disable while typing
+        natural-scroll
+        accel-speed 0.0
+        // scroll-method "two-finger"
+    }
+
+    mouse {
+        accel-speed 0.0
+    }
+}

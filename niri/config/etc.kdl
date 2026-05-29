@@ -1,0 +1,31 @@
+// Screenshot helper
+screenshot-path "~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H-%M-%S.png"
+
+// Prefer no CSD (client-side decorations)
+prefer-no-csd
+
+// Cursor settings
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 20
+    hide-after-inactive-ms 5000
+}
+
+// Disable screen blanking
+// screen-off-timeout-sec 60
+
+// Hotkey overlay
+hotkey-overlay {
+    skip-at-startup
+    hide-not-bound
+}
+
+// workspace
+
+workspace "1" {
+
+}
+
+workspace "2" {
+
+}

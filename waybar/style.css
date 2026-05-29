@@ -1,0 +1,118 @@
+/* @define-color background rgba(50, 50, 50, 1); */
+@define-color background rgba(0, 0, 0, 1);
+@define-color foreground #eeeeee;
+@define-color accent #7AE2CF;
+
+* {
+    font-size: 13px;
+    font-family:"JetBrainsMono Nerd Font";
+    border: none;
+}
+
+window#waybar {
+    background: @background;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    margin: 0px 0px 0px 0px;
+}
+
+/* Hover effect */
+#clock:hover,
+#pulseaudio:hover,
+#pulseaudio#microphone:hover,
+#bluetooth:hover,
+#network:hover,
+#battery:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#custom-expand:hover {
+    color: @accent;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 0px;
+    margin: 0px 0px;
+}
+
+/* Modules style */
+#clock {
+    color: @foreground;
+    font-size: 14px;
+    padding: 0px 10px;
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+#bluetooth,
+#network,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#pulseaudio,
+#pulseaudio#microphone {
+    color: @foreground;
+    padding: 0px 10px;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+/* Workspaces */
+#workspaces button {
+    padding-left: 5px;
+    padding-right: 2.5px;
+    color: rgba(238, 238, 238, 0.7);
+}
+
+#workspaces button.active {
+    color: @accent;
+    opacity: 0.7;
+}
+
+#workspaces button:hover {
+    color: white;
+    background: transparent;
+}
+
+/* Active window open */
+#window {
+    color: @foreground;
+    opacity: 0.7;
+    padding-left: 0px;
+    padding-right: 10px;
+}
+
+#window:hover {
+    color: @accent;
+}
+
+/* Animasi Battery Critical */
+#battery.critical:not(.charging) {
+    color: #f53c3c;
+    animation: blink 0.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        color: transparent;
+    }
+}
+
+#custom-expand {
+    color: @accent;
+    border-radius: 4px;
+    padding: 0px 10px;
+}
+
+#custom-sectionModuleRight {
+    padding: 0px 10px;
+    color: @accent;
+}
+
+#custom-sectionModuleLeft {
+    padding: 0px 10px;
+    color: @accent;
+}

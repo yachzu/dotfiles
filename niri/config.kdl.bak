@@ -1,0 +1,301 @@
+// Input devices
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            // options "caps:escape"  // Map Caps Lock to Escape
+        }
+
+        repeat-delay 600
+        repeat-rate 25
+    }
+
+    touchpad {
+        tap
+        dwt  // Disable while typing
+        // natural-scroll
+        accel-speed 0.0
+        // scroll-method "two-finger"
+    }
+
+    mouse {
+        accel-speed 0.0
+    }
+}
+
+// Output monitor
+output "eDP-1" {
+    mode "1920x1080@144"
+    scale 1.0
+    // x harus sama dengan atau lebih besar dari lebar logis monitor kiri
+    // position x=1707 y=0
+    position x=0 y=0
+}
+
+output "HDMI-A-1" {
+    off // off at startup
+    mode "1280x720@60"
+    scale 0.7
+    position x=1280 y=0
+}
+
+// Layout configuration
+layout {
+    gaps 8
+
+    center-focused-column "on-overflow"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        width 2
+        active-color "#7aa2f7"
+        inactive-color "#3b4261"
+    }
+
+    border {
+        width 0
+        active-color "#7aa2f7"
+        inactive-color "#3b4261"
+    }
+
+    struts {
+        left 0
+        right 0
+        top 0
+        bottom 0
+    }
+}
+
+// Keybindings
+binds {
+    // Mod key (Mod = Super/Windows key, Alt = Alt key)
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Window management
+    Mod+Q		{ close-window; }
+    Mod+F		{ maximize-column; }
+    Mod+Shift+F		{ fullscreen-window; }
+    Mod+Ctrl+F		{ expand-column-to-available-width; }
+    Mod+O repeat=false	{ toggle-overview; }
+    Mod+R		{ switch-preset-column-width; }
+
+    // Focus movement
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
+
+    // Move windows
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Down  { move-window-down; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+H     { move-column-left; }
+    Mod+Ctrl+J     { move-window-down; }
+    Mod+Ctrl+K     { move-window-up; }
+    Mod+Ctrl+L     { move-column-right; }
+
+    // Workspace navigation
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    // Move window to workspace
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // Scrolling through workspaces
+    Mod+Comma		{ focus-workspace-down; }
+    Mod+Period		{ focus-workspace-up; }
+    Mod+Page_Down	{ focus-workspace-down; }
+    Mod+Page_Up		{ focus-workspace-up; }
+
+    // Focus monitor
+    Mod+Shift+Left  { focus-monitor-left; }
+    Mod+Shift+Down  { focus-monitor-down; }
+    Mod+Shift+Up    { focus-monitor-up; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+H     { focus-monitor-left; }
+    Mod+Shift+J     { focus-monitor-down; }
+    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+L     { focus-monitor-right; }
+
+    // Move window to monitor
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+
+    // Column width adjustment
+    Mod+Minus		{ set-column-width "-10%"; }
+    Mod+Equal		{ set-column-width "+10%"; }
+    Mod+Shift+Minus	{ set-window-height "-10%"; }
+    Mod+Shift+Equal	{ set-window-height "+10%"; }
+
+    // Move the focused window between the floating and the tiling layout.
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    // Screenshot
+    Print	{ spawn "grim" "-g" "$(slurp)" "-" "|" "swappy" "-f" "-"; }
+    Mod+Print	{ spawn "grim" "-" "|" "swappy" "-f" "-"; }
+
+    // Brightness
+    XF86MonBrightnessUp   { spawn "brightnessctl" "set" "5%+"; }
+    XF86MonBrightnessDown { spawn "brightnessctl" "set" "5%-"; }
+    Mod+Alt+Equal	  { spawn "brightnessctl" "set" "10%+"; }
+    Mod+Alt+Minus	  { spawn "brightnessctl" "set" "10%-"; }
+
+    // Volume
+    XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute        { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    Mod+Ctrl+Minus	 { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    Mod+Ctrl+Equal	 { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    Mod+Ctrl+M	         { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+
+    // Microphone
+    XF86AudioMicMute	 { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    Mod+Ctrl+Shift+M	 { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    Mod+Ctrl+Shift+Equal { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SOURCE@" "5%+"; }
+    Mod+Ctrl+Shift+Minus { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SOURCE@" "5%-"; }
+
+    // Media
+    XF86AudioPlay { spawn "playerctl" "play-pause"; }
+    XF86AudioNext { spawn "playerctl" "next"; }
+    XF86AudioPrev { spawn "playerctl" "previous"; }
+
+    // Wallpaper
+    //Mod+W { spawn "sh" "-c" "swww img $(find ~/Pictures/Wallpapers -type f | shuf -n 1) --transition-type random"; }
+    Mod+W { spawn "sh" "-c" "swww-daemon & sleep 0.5 && swww img $(find ~/Pictures/Wallpapers -type f | shuf -n 1) --transition-type random"; }
+
+    // Monitor
+    Mod+Ctrl+P	{ spawn "niri" "msg" "output" "HDMI-A-1" "on"; }
+    Mod+Alt+P	{ spawn "niri" "msg" "output" "HDMI-A-1" "off"; }
+
+    // System Power
+    Mod+Shift+E		{ quit; }
+    Mod+Shift+P		{ power-off-monitors; }
+    Mod+Shift+Delete	{ spawn "sh" "-c" "systemctl reboot"; }
+    Mod+Shift+End	{ spawn "sh" "-c" "systemctl poweroff"; }
+    XF86PowerOff        { spawn "sh" "-c" "swaylock -c 000000 --indicator --clock --indicator-radius 80 --indicator-thickness 2 --ring-color ffffff --key-hl-color 888888 --inside-color 00000000 --separator-color 00000000 --line-color 00000000 -f && systemctl suspend"; }
+    Mod+Shift+Page_Down {
+        spawn "sh" "-c" "swaylock -c 000000 --indicator --clock --indicator-radius 80 --indicator-thickness 2 --ring-color ffffff --key-hl-color 888888 --inside-color 00000000 --separator-color 00000000 --line-color 00000000 -f && systemctl suspend";
+    }
+    Mod+Alt+L hotkey-overlay-title="Lock Screen" {
+        spawn "swaylock" "-c" "000000" "--indicator" "--clock" "--indicator-radius" "80" "--indicator-thickness" "2" "--ring-color" "ffffff" "--key-hl-color" "888888" "--inside-color" "00000000" "--separator-color" "00000000" "--line-color" "00000000";
+    }
+
+    // Applications
+    Mod+Return	hotkey-overlay-title="Spawn Alacritty"		{ spawn "alacritty"; }
+    Mod+D	hotkey-overlay-title="Spawn Fuzzel"		{ spawn "fuzzel"; }
+    Mod+Space	hotkey-overlay-title="Spawn App Launcher"	{ spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
+    Mod+E	hotkey-overlay-title="Spawn Nautilus"		{ spawn "nautilus"; }
+    Mod+B	hotkey-overlay-title="Spawn Firefox"		{ spawn "firefox"; }
+    Mod+Ctrl+N	hotkey-overlay-title="Spawn Noctalia Shell"	{ spawn "qs" "-c" "noctalia-shell"; }
+    Mod+Ctrl+W	hotkey-overlay-title="Spawn Waybar"		{ spawn "waybar"; }
+
+    // Disable programs
+    Mod+Alt+N	hotkey-overlay-title="Kill Quickshell"	{ spawn "pkill" "quickshell"; }
+    Mod+ALt+W	hotkey-overlay-title="Kill Waybar"	{ spawn "pkill" "waybar"; }
+}
+
+// Spawn at startup
+spawn-at-startup "mako"
+spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
+//spawn-at-startup "waybar"
+spawn-at-startup "sh" "-c" "swww-daemon & sleep 1 && swww img $(find ~/Pictures/Wallpapers -type f | shuf -n 1) --transition-type random"
+//spawn-at-startup "nm-applet" "--indicator"
+//spawn-at-startup "qs" "-c" "noctalia-shell"
+//spawn-at-startup "sh" "-c" "swayidle -w timeout 30 'swaylock -c 000000 --indicator --clock --indicator-radius 80 --indicator-thickness 2 --ring-color ffffff --key-hl-color 888888 --inside-color 00000000 --separator-color 00000000 --line-color 00000000' before-sleep 'swaylock -c 000000 --indicator --clock
+//--indicator-radius 80 --indicator-thickness 2 --ring-color ffffff --key-hl-color 888888 --inside-color 00000000 --separator-color 00000000 --line-color 00000000'"
+//spawn-at-startup "sh" "-c" "swayidle -w timeout 10 'swaylock -c 000000'"
+
+// Animations
+animations {
+    slowdown 1.0
+
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 150
+        curve "ease-out-cubic"
+    }
+
+    window-close {
+        duration-ms 150
+        curve "ease-out-cubic"
+    }
+
+    window-resize {
+        duration-ms 150
+        curve "ease-out-cubic"
+    }
+}
+
+// Window rules
+/-window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="firefox"
+    default-column-width { proportion 1.0; }
+}
+
+window-rule {
+    match app-id="^org.gnome.Nautilus$"
+    default-column-width { proportion 0.5; }
+}
+
+// Screenshot helper
+screenshot-path "~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H-%M-%S.png"
+
+// Prefer no CSD (client-side decorations)
+prefer-no-csd
+
+// Cursor settings
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 20
+}
+
+// Disable screen blanking
+// screen-off-timeout-sec 60
+
+// Hotkey overlay
+hotkey-overlay {
+    skip-at-startup
+}
+include "./noctalia.kdl"

@@ -1,0 +1,129 @@
+# ============================================
+# Alacritty Configuration
+# ============================================
+
+[general]
+import = [
+    "~/.config/alacritty/gruvbox-dark.toml", 
+    #"~/.config/alacritty/catpuccin-mocha.toml", 
+    "~/.config/alacritty/keybindings.toml"
+]
+
+[env]
+TERM = "xterm-256color"
+
+[window]
+# Window padding
+padding.x = 10
+padding.y = 10
+
+# Window opacity
+opacity = 1
+
+# Blur
+blur = true
+
+# Startup mode
+startup_mode = "Windowed"
+
+# Window decorations
+decorations = "Full"
+
+# Dynamic title
+dynamic_title = true
+
+# Dynamic padding
+dynamic_padding = true
+
+[scrolling]
+# Maximum number of lines in scrollback buffer
+history = 10000
+
+# Number of lines scrolled per scroll
+multiplier = 3
+
+[font]
+# Normal font face
+#normal.family = "JetBrainsMono Nerd Font"
+#normal.style = "Regular"
+
+normal.family = "monospace"
+normal.style = "Regular"
+
+# Bold font face
+bold.family = "monospace"
+bold.style = "Bold"
+
+# Italic font face
+italic.family = "monospacee"
+italic.style = "Italic"
+
+# Bold Italic
+bold_italic.family = "monospacee"
+bold_italic.style = "Bold Italic"
+
+# Font size
+size = 14.0
+
+# Offset
+offset.x = 0
+offset.y = 0
+
+# Glyph offset
+glyph_offset.x = 0
+glyph_offset.y = 0
+
+# Use thin stroke font rendering on macOS
+# builtin_box_drawing = true
+
+[cursor]
+# Cursor style
+style.shape = "Block"
+style.blinking = "On"
+
+# Vi mode cursor style
+vi_mode_style.shape = "Block"
+
+# Cursor blinking interval (milliseconds)
+blink_interval = 750
+
+# Unfocused cursor hollow
+unfocused_hollow = true
+
+# Cursor thickness
+thickness = 0.15
+
+[mouse]
+# Hide mouse cursor when typing
+hide_when_typing = true
+
+[selection]
+# Characters to be considered part of a word when double clicking
+semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
+
+# When set to true, selected text will be copied to primary clipboard
+save_to_clipboard = true
+
+[hints]
+# URL launcher
+[[hints.enabled]]
+command = "xdg-open"
+hyperlinks = true
+post_processing = true
+persist = false
+mouse.enabled = true
+binding = { key = "U", mods = "Control|Shift" }
+regex = "(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\\u0000-\\u001F\\u007F-\\u009F<>\"\\s{-}\\^⟨⟩`]+"
+
+[bell]
+# Bell animation
+animation = "EaseOutExpo"
+
+# Duration of bell flash (milliseconds)
+duration = 0
+
+# Bell color
+color = "#f38ba8"
+
+# Command executed on bell
+# command = { program = "notify-send", args = ["Bell!"] }

@@ -1,0 +1,142 @@
+{
+  "layer": "top",
+  "position": "top",
+  "reload_style_on_change": true,
+  "modules-left": [
+    "niri/workspaces",
+    "custom/sectionModuleLeft",
+    "niri/window"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "group/expand",
+  ],
+  "niri/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "active": "",
+      "default": "",
+      "empty": ""
+    }
+  },
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 100,
+    "separate-outputs": true,
+    "rewrite": {
+      "": "Desktop"
+    }
+  },
+  "group/expand": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 600,
+      "transition-to-left": true,
+      "click-to-reveal": true
+    },
+    "modules": [
+      "custom/expand",
+      "temperature",
+      "memory",
+      "cpu",
+      "custom/sectionModuleRight",
+      "bluetooth",
+      "pulseaudio#microphone",
+      "pulseaudio",
+      "network",
+      "battery",
+      "custom/sectionModuleRight"
+    ]
+  },
+  "pulseaudio": {
+    "format": "{volume}% {icon}",
+    "format-bluetooth": "{volume}% {icon}",
+    "format-muted": "",
+    "format-icons": {
+      "headphone": "",
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "on-click": "alacritty -e wiremix"
+  },
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": "{volume}%  ",
+    "format-source-muted": " ",
+    "on-click": "alacritty -e wiremix",
+    "tooltip": true
+  },
+  "cpu": {
+    "format": "{usage}%  ",
+    "tooltip": true,
+    "on-click": "alacritty -e btm"
+  },
+  "memory": {
+    //"interval": 10,
+    "format": "{percentage}%  ",
+    "tooltip": true,
+    "tooltip-format": "Used: {used}/{total}GiB ({percentage}%)\nFree: {avail}G",
+    "on-click": "alacritty -e btm"
+  },
+  "temperature": {
+    //"interval": 2,
+    "critical-threshold": 90,
+    "format-critical": "{temperatureC}°C ",
+    "format": "{temperatureC}°C ",
+    "on-click": "alacritty -e btm"
+  },
+  "network": {
+    "format-wifi": " ",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "on-click": "alacritty -e nmtui"
+  },
+  "bluetooth": {
+    "format-on": "󰂯",
+    "format-off": "󰂲",
+    "format-connected": "󰂯 {num_connections}",
+    "on-click": "alacritty -e bluetui"
+  },
+  "clock": {
+    "format": "{:%I:%M %p}",
+    "interval": 1,
+    "tooltip-format": "<tt>\n{:%A, %d %B %Y}\n\n{calendar}</tt>"
+  },
+  "battery": {
+    "interval": 30,
+    "states": {
+      "warning": 30,
+      "critical": 20
+    },
+    "format": "{capacity}% {icon}",
+    "format-charging": "{capacity}% 󰂄",
+    "format-plugged": "{capacity}% ",
+    "format-alt": "{time} {icon}",
+    "format-icons": [
+      "󱃍",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰂂",
+      "󰁹"
+    ]
+  },
+  "custom/expand": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/sectionModuleRight": {
+    "format": "|",
+    "tooltip": false
+  },
+  "custom/sectionModuleLeft": {
+    "format": "|",
+    "tooltip": false
+  }
+}

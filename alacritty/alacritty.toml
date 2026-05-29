@@ -1,0 +1,74 @@
+# ============================================
+# Alacritty Configuration
+# ============================================
+
+[general]
+import = [
+    "~/.config/alacritty/gruvbox-dark.toml", 
+    "~/.config/alacritty/keybindings.toml"
+]
+
+[env]
+TERM = "xterm-256color"
+
+[window]
+padding.x = 10
+padding.y = 10
+opacity = 1
+blur = true
+startup_mode = "Windowed"
+decorations = "Full"
+dynamic_title = true
+dynamic_padding = true
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[font]
+normal.family = "monospace"
+normal.style = "Regular"
+bold.family = "monospace"
+bold.style = "Bold"
+italic.family = "monospacee"
+italic.style = "Italic"
+bold_italic.family = "monospacee"
+bold_italic.style = "Bold Italic"
+size = 14.0
+offset.x = 0
+offset.y = 0
+glyph_offset.x = 0
+glyph_offset.y = 0
+
+[cursor]
+style.shape = "Block"
+style.blinking = "On"
+vi_mode_style.shape = "Block"
+blink_interval = 750
+unfocused_hollow = true
+thickness = 0.15
+
+[mouse]
+hide_when_typing = true
+
+[selection]
+semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
+save_to_clipboard = true
+
+[hints]
+[[hints.enabled]]
+command = "xdg-open"
+hyperlinks = true
+post_processing = true
+persist = false
+mouse.enabled = true
+binding = { key = "U", mods = "Control|Shift" }
+regex = "(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\\u0000-\\u001F\\u007F-\\u009F<>\"\\s{-}\\^⟨⟩`]+"
+
+[bell]
+animation = "EaseOutExpo"
+duration = 0
+color = "#f38ba8"
+
+# Command executed on bell
+command = { program = "notify-send", args = ["Bell!"] }

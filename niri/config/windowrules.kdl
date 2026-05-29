@@ -1,0 +1,40 @@
+// Window rules
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="Alacritty" is-active=false
+    opacity 0.75
+}
+
+window-rule {
+    match app-id="firefox"
+    open-on-workspace "1"
+    open-maximized-to-edges true
+}
+
+window-rule {
+    match app-id="spotify"
+    open-maximized true
+    open-on-workspace "2"
+}
+
+window-rule {
+    match app-id=".scrcpy-wrapped"
+    open-on-workspace "2"
+}
+
+window-rule {
+    open-floating true;
+    match app-id="quickshell"
+    match app-id="rog-control-center"
+    match app-id="nvidia-settings"
+}
+
+window-rule {
+    match app-id="zen"
+    open-on-workspace "1"
+    open-maximized-to-edges true
+}

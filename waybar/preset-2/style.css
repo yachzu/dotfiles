@@ -1,0 +1,157 @@
+@define-color background rgba(50, 50, 50, 0.9);
+@define-color foreground #eeeeee;
+@define-color accent #7AE2CF;
+
+* {
+    font-size: 14px;
+    font-family: "CodeNewRoman Nerd Font Propo", "JetBrainsMono Nerd Font";
+    border: none;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+/* Container Style untuk efek floating */
+/* .modules-left, .modules-right {
+    background: @background;
+    margin: 5px 5px 5px 5px;
+    padding: 4px 8px; 
+    border-radius: 8px;
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
+} */
+
+.modules-left, .modules-right {
+    margin: 5px 5px 0px 5px;
+}
+
+/* Efek Hover untuk semua modul */
+#clock:hover,
+#pulseaudio:hover,
+#pulseaudio#microphone:hover,
+#bluetooth:hover, 
+#network:hover, 
+#battery:hover, 
+#cpu:hover, 
+#memory:hover, 
+#temperature:hover,
+#custom-expand:hover {
+    color: @accent;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 0px;
+}
+
+/* Modul Umum */
+/* #clock, #bluetooth, #network, #battery, #cpu, #memory, #temperature, #pulseaudio, #pulseaudio#microphone {
+    background: @background;
+    color: @foreground;
+    padding: 0px 10px;
+    transition: all 0.3s ease;
+    opacity: 1;
+}*/
+
+#clock {
+    background: @background;
+    padding: 0px 10px;
+    border-radius: 4px;
+}
+
+/* Group Utils info */
+#battery {
+    background: @background;
+    padding: 0px 15px;
+    border-radius: 0px 4px 4px 0px;
+    opacity: 0.75
+}
+
+#network, #pulseaudio, #pulseaudio#microphone {
+    background: @background;
+    padding: 0px 15px;
+    opacity: 0.75
+}
+
+#bluetooth {
+    background: @background;
+    padding: 0px 15px;
+    border-radius: 4px 0px 0px 4px;
+    opacity: 0.75
+}
+
+/* Group System info */
+
+#cpu {
+    background: @background;
+    padding: 0px 15px;
+    border-radius: 0px 4px 4px 0px;
+    opacity: 0.75
+}
+
+#memory {
+    background: @background;
+    padding: 0px 15px;
+    opacity: 0.75
+}
+
+#temperature {
+    background: @background;
+    padding: 0px 15px;
+    border-radius: 4px 0px 0px 4px;
+    opacity: 0.75
+}
+
+/* Workspaces */
+#workspaces button {
+    padding: 0px 2.5px;
+    color: rgba(238, 238, 238, 0.7);
+}
+
+#workspaces button.active {
+    color: @accent;
+    opacity: 0.7;
+}
+
+#workspaces button:hover {
+    color: white;
+    background: transparent;
+}
+
+/* Active window open */
+#window {
+	color: @foreground;
+	opacity: 0.7;
+	padding-left: 2.5px;
+	padding-right: 10px;
+}
+
+#window:hover {
+  color: @accent;
+}
+
+/* Animasi Battery Critical */
+#battery.critical:not(.charging) {
+    color: #f53c3c;
+    animation: blink 0.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to { color: transparent; }
+}
+
+#custom-expand {
+    background: @background;
+    color: @accent;
+    border-radius: 4px;
+    padding: 0px 10px;
+    margin-right: 10px;
+}
+
+#custom-sectionModuleRight {
+	padding: 0px 15px;
+	color: @accent;
+}
+
+#custom-sectionModuleLeft {
+	padding: 0px 10px;
+	color: @accent;
+}
