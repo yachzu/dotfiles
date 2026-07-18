@@ -2,10 +2,12 @@
   description = "NixOS configuration for ornagates";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      # url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -26,11 +28,12 @@
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+
+    # NixOS configuration
     nixosConfigurations.ornagates = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-
       modules = [
-        ./hosts/ornagates/configuration.nix
+      	./host/ornagates/configuration.nix
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
@@ -39,8 +42,8 @@
           home-manager.users.xos = import ./home/xos/home.nix;
         }
       ];
-
       specialArgs = { inherit inputs; };
     };
+
   };
 }

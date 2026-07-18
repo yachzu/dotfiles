@@ -7,7 +7,7 @@ in
   programs.spicetify = {
     enable = true;
     theme = spicetify.themes.text;
-    #colorScheme = "Gruvbox";
+    # colorScheme = "Gruvbox";
 
     enabledExtensions = with spicetify.extensions; [
       adblock
@@ -15,26 +15,6 @@ in
       shuffle
       keyboardShortcut
     ];
-    enabledSnippets = with spicetify.snippets; [
-        ''
-          :root {
-            --font-family: 'Geist', sans-serif;
-          }
-          body, html, .Root__main-view, .main-type-t7 {
-            font-family: 'Geist', sans-serif;
-          }
-        ''
-    ];
-    # enabledSnippets = with spicetify.snippets; [
-    #     ''
-    #       :root {
-    #         --font-family: 'Space Grotesk', sans-serif;
-    #       }
-    #       body, html, .Root__main-view, .main-type-t7 {
-    #         font-family: 'Space Grotesk', sans-serif;
-    #       }
-    #     ''
-    # ];
 
     ## Custom color scheme [Retro]
     #customColorScheme = {
@@ -52,5 +32,6 @@ in
     #  subtext             = "000000";
     #  text                = "000000";
     #};
+
   };
 }

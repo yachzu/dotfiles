@@ -7,7 +7,8 @@
       user.name = "yachzu";
       user.email = "ashilcontact@gmail.com";
       init.defaultBranch = "main";
-      pull.rebase = false;
+      pull.rebase = true;
+      pull.ff = "only";
     };
   };
 }

@@ -3,11 +3,10 @@
 {
   imports = [
     ./bash.nix
-    ./dank-material-shell.nix
+    ./dms.nix
     ./git.nix
     ./mako.nix
-    ./packages
-    #./programs.nix
+    ./packages.nix
     ./spotify.nix
     ./zen-browser.nix
   ];

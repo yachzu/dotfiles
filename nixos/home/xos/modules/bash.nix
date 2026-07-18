@@ -3,11 +3,16 @@
 {
   programs.bash = {
     enable = true;
-
     shellAliases = {
-      rebuild = "sudo nixos-rebuild switch --flake ~/.config/nixos#ornagates";
-      update = "sudo nixos-rebuild switch --flake ~/.config/nixos#ornagates --upgrade";
-      rtest = "sudo nixos-rebuild test --flake ~/.config/nixos#ornagates";
+      nix-rebuild = "sudo nixos-rebuild switch --flake ~/.config/nixos#ornagates";
+      nix-update = "sudo nixos-rebuild switch --flake ~/.config/nixos#ornagates --upgrade";
+      nix-test = "sudo nixos-rebuild test --flake ~/.config/nixos#ornagates";
+      nix-dry-build = "sudo nixos-rebuild dry-build --flake ~/.config/nixos#ornagates";
+      nix-gc = "nix-collect-garbage -d && nix store optimise";
+      nix-rollback = "sudo nixos-rebuild switch --rollback";
+      nix-delete-generations = "sudo nix-env --delete-generations old -p /nix/var/nix/profiles/system";
+      nix-system-generations = "nixos-rebuild list-generations";
+      nix-system-update = "cd ~/.config/nixos && sudo nix flake update && cd && nix-update";
 
       ls = "eza --icons";
       ll = "eza -la --icons";
@@ -18,8 +23,6 @@
       ga = "git add";
       gc = "git commit";
       gp = "git push";
-
-      nvidia-run = "nvidia-offload";
 
       ff = "fastfetch";
       clr = "clear";
